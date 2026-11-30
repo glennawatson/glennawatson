@@ -5,7 +5,7 @@
 [![Microsoft MVP](https://img.shields.io/badge/Microsoft%20MVP-Developer%20Technologies-blue?style=for-the-badge&logo=microsoft&logoColor=white)](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
 [![Sponsor](https://img.shields.io/badge/-Sponsor-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/glennawatson)
 
-**Lead maintainer of [ReactiveUI](https://github.com/reactiveui)** · 550M+ NuGet downloads · 24k+ GitHub stars · .NET libraries, source generators and Roslyn analyzers · Melbourne, Australia 🇦🇺 · Neurodivergent ♾️ · LGBTQIA+ 🏳️‍🌈
+**Lead maintainer of [ReactiveUI](https://github.com/reactiveui)** · 550M+ NuGet downloads · 24k+ GitHub stars · .NET libraries, source generators and Roslyn analyzers · Melbourne, Australia 🇦🇺 · ♾️ 🏳️‍🌈
 
 [![Blog](https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat&logo=rss&logoColor=white)](https://glennwatson.net)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/glennawatson)
