@@ -4,17 +4,17 @@
 
 ### ⚡ .NET libraries &nbsp;·&nbsp; ⚙️ Source generators &nbsp;·&nbsp; 🔍 Roslyn analyzers
 
-<a href="https://mvp.microsoft.com/en-US/PublicProfile/5001321"><img alt="Microsoft MVP since 2019" src="https://img.shields.io/badge/Microsoft_MVP-since_2019-0078D4?style=for-the-badge&logo=microsoft&logoColor=white"></a>
-<a href="https://github.com/reactiveui"><img alt="ReactiveUI lead maintainer" src="https://img.shields.io/badge/ReactiveUI-lead_maintainer-EA4AAA?style=for-the-badge&logo=github&logoColor=white"></a>
-<a href="https://www.nuget.org/profiles/glennawatson"><img alt="550M+ NuGet downloads" src="https://img.shields.io/badge/NuGet-550M%2B_downloads-004880?style=for-the-badge&logo=nuget&logoColor=white"></a>
-<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><img alt="24k+ GitHub stars" src="https://img.shields.io/badge/GitHub-24k%2B_stars-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+<p>
+<a href="https://mvp.microsoft.com/en-US/PublicProfile/5001321"><img alt="Microsoft MVP since 2019" src="https://img.shields.io/badge/Microsoft_MVP-since_2019-0078D4?style=for-the-badge&logo=microsoft&logoColor=white"></a>&nbsp;<a href="https://github.com/reactiveui"><img alt="ReactiveUI lead maintainer" src="https://img.shields.io/badge/ReactiveUI-lead_maintainer-EA4AAA?style=for-the-badge&logo=github&logoColor=white"></a>&nbsp;<a href="https://www.nuget.org/profiles/glennawatson"><img alt="550M+ NuGet downloads" src="https://img.shields.io/badge/NuGet-550M%2B_downloads-004880?style=for-the-badge&logo=nuget&logoColor=white"></a>&nbsp;<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><img alt="24k+ GitHub stars" src="https://img.shields.io/badge/GitHub-24k%2B_stars-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
 
-<a href="https://glennwatson.net"><img alt="Blog" src="https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat-square&logo=rss&logoColor=white"></a>
-<a href="https://linkedin.com/in/glennawatson"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-glennawatson-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
-<a href="https://github.com/glennawatson"><img alt="GitHub followers" src="https://img.shields.io/github/followers/glennawatson?style=flat-square&logo=github&label=Followers&color=181717"></a>
-<a href="https://github.com/sponsors/glennawatson"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-❤-EA4AAA?style=flat-square&logo=github-sponsors&logoColor=white"></a>
+<p>
+<img alt="Melbourne, Australia" src="./assets/badges/location.svg">&nbsp;<img alt="Pride" src="./assets/badges/pride.svg">&nbsp;<img alt="Neurodiversity" src="./assets/badges/neurodiversity.svg">
+</p>
 
-📍 Melbourne, Australia 🇦🇺 &nbsp;·&nbsp; ♾️ &nbsp;·&nbsp; 🏳️‍🌈
+<p>
+<a href="https://glennwatson.net"><img alt="Blog" src="https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat-square&logo=rss&logoColor=white"></a>&nbsp;<a href="https://linkedin.com/in/glennawatson"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-glennawatson-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>&nbsp;<a href="https://github.com/glennawatson"><img alt="GitHub followers" src="https://img.shields.io/github/followers/glennawatson?style=flat-square&logo=github&label=Followers&color=181717"></a>&nbsp;<a href="https://github.com/sponsors/glennawatson"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-❤-EA4AAA?style=flat-square&logo=github-sponsors&logoColor=white"></a>
+</p>
 
 </div>
 

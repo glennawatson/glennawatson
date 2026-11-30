@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="28" viewBox="0 0 184 28" role="img" aria-label="Melbourne, Australia">
+  <title>Melbourne, Australia</title>
+  <rect width="184" height="28" rx="4" fill="#0f766e"/>
+  <rect width="34" height="28" rx="4" fill="#115e59"/>
+  <rect x="30" width="4" height="28" fill="#115e59"/>
+  <path d="M17 6.5a5.5 5.5 0 0 0-5.5 5.5c0 4.1 5.5 9.5 5.5 9.5s5.5-5.4 5.5-9.5A5.5 5.5 0 0 0 17 6.5zm0 7.6a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2z" fill="#ffffff"/>
+  <text x="109" y="18" fill="#ffffff" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10" font-weight="bold" letter-spacing="1" text-anchor="middle">MELBOURNE, AU</text>
+</svg>
