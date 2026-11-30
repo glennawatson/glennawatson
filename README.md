@@ -18,12 +18,9 @@
 
 - 🎖️ [**Microsoft MVP**](https://mvp.microsoft.com/en-US/PublicProfile/5001321) in Developer Technologies since 2019
 - 🏛️ Former [**.NET Foundation**](https://dotnetfoundation.org/) Board Member (until Feb 2026)
-- ⚡ Lead maintainer of the **[ReactiveUI](https://github.com/reactiveui)** project: **Refit**, **ReactiveUI**, **Splat**, **Akavache**, **Primitives**, **Fusillade**, **Punchclock** and **ReactiveUI.Validation**
-- ⚙️ Author of the **ReactiveUI.SourceGenerators**, **ReactiveUI.Binding** and **Splat.DI.SourceGenerator** source generators
-- 📦 Author and maintainer of .NET packages with **550M+ combined downloads** on NuGet
-- 🔍 Author of the **StyleSharp**, **PerformanceSharp**, **SecuritySharp** and **PublicApiSharp** Roslyn analyzers
-- 🧰 Creator of **HyperPDF**, **HyperCodecs**, **SafeSign**, **NuStreamDocs** and **SourceDocParser**
-- 🌏 Based in Melbourne, Australia
+- ⚡ Lead maintainer of **[ReactiveUI](https://github.com/reactiveui)**, including Refit
+- 📦 .NET packages with **550M+ combined downloads** on NuGet
+- ⚙️ I build source generators, Roslyn analyzers and developer tools for .NET
 
 ## 🛠️ Tech I Work With
 
