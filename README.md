@@ -69,28 +69,43 @@ Compile-time code generation that replaces runtime reflection, so apps stay trim
 | [**ReactiveUI.Binding**](https://github.com/reactiveui/ReactiveUI.SourceGenerators/blob/main/docs/ReactiveUI.Binding.md) | `WhenChanged`, `Bind` and `ToProperty` generated at compile time, with no expression trees, for WPF, WinForms, MAUI, Avalonia and Uno | ![](https://img.shields.io/github/stars/reactiveui/ReactiveUI.SourceGenerators?style=flat-square&label=) | ![](https://img.shields.io/nuget/v/ReactiveUI.Binding?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/ReactiveUI.Binding?style=flat-square&label=) |
 | [**Splat.DI.SourceGenerator**](https://github.com/reactiveui/Splat.DI.SourceGenerator) | Splat dependency injection registrations generated at compile time, with constructor and property injection | ![](https://img.shields.io/github/stars/reactiveui/Splat.DI.SourceGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/v/Splat.DependencyInjection.SourceGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/Splat.DependencyInjection.SourceGenerator?style=flat-square&label=) |
 | [**Primitives.ObservableEvents**](https://github.com/reactiveui/Primitives) | Exposes .NET events as `IObservable<T>` properties, generated at compile time | ![](https://img.shields.io/github/stars/reactiveui/Primitives?style=flat-square&label=) | ![](https://img.shields.io/nuget/v/ReactiveUI.Primitives.ObservableEvents?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/ReactiveUI.Primitives.ObservableEvents?style=flat-square&label=) |
-| [**PublicApiSharp**](https://github.com/glennawatson/PublicApiRoslynGenerator) | Generates text baselines of a library's public API and fails the build when the API changes | ![](https://img.shields.io/github/stars/glennawatson/PublicApiRoslynGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/v/PublicApiSharp.Analyzers?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/PublicApiSharp.Analyzers?style=flat-square&label=) |
 
 Refit also generates its HttpClient implementations at compile time.
 
-### 🔍 Analyzers and Build Tooling
+### 🔍 Code Quality
 
 | Repository | Description | Stars | Downloads |
 |---|---|---|---|
 | [**RoslynCommonAnalyzers**](https://github.com/glennawatson/RoslynCommonAnalyzers) | Fast Roslyn analyzers and code fixes: StyleSharp (style), PerformanceSharp (performance) and SecuritySharp (security) | ![](https://img.shields.io/github/stars/glennawatson/RoslynCommonAnalyzers?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/StyleSharp.Analyzers?style=flat-square&label=) |
-| [**dotnet-mtp-coverage-mcp**](https://github.com/glennawatson/dotnet-mtp-coverage-mcp) | MCP server for analysing code coverage from Microsoft.Testing.Platform test projects | ![](https://img.shields.io/github/stars/glennawatson/dotnet-mtp-coverage-mcp?style=flat-square&label=) | – |
-| [**SourceDocParserLib**](https://github.com/glennawatson/SourceDocParserLib) | Generates Markdown API documentation from C# assemblies | ![](https://img.shields.io/github/stars/glennawatson/SourceDocParserLib?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/SourceDocParser?style=flat-square&label=) |
-| [**NuStreamDocs**](https://github.com/glennawatson/NuStreamDocs) | A fast, MkDocs-compatible documentation site builder in C# | ![](https://img.shields.io/github/stars/glennawatson/NuStreamDocs?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/NuStreamDocs?style=flat-square&label=) |
-| [**GitReleaseNoteGenerator**](https://github.com/glennawatson/GitReleaseNoteGenerator) | Release notes from Git history, with Nerdbank.GitVersioning support | ![](https://img.shields.io/github/stars/glennawatson/GitReleaseNoteGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/GitReleaseNoteGenerator?style=flat-square&label=) |
-| [**CSharpAgentSkills**](https://github.com/glennawatson/CSharpAgentSkills) | Agent skills for C# and .NET: performance, async, TUnit, Roslyn analysis and rewriting, and verification | ![](https://img.shields.io/github/stars/glennawatson/CSharpAgentSkills?style=flat-square&label=) | – |
+| [**PublicApiSharp**](https://github.com/glennawatson/PublicApiRoslynGenerator) | Keeps text baselines of a library's public API and fails the build when the API changes | ![](https://img.shields.io/github/stars/glennawatson/PublicApiRoslynGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/PublicApiSharp.Analyzers?style=flat-square&label=) |
 
-### 🧰 Apps and Libraries
+### 📚 Documentation
+
+| Repository | Description | Stars | Downloads |
+|---|---|---|---|
+| [**NuStreamDocs**](https://github.com/glennawatson/NuStreamDocs) | A fast, MkDocs-compatible documentation site generator written in C# | ![](https://img.shields.io/github/stars/glennawatson/NuStreamDocs?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/NuStreamDocs?style=flat-square&label=) |
+| [**SourceDocParserLib**](https://github.com/glennawatson/SourceDocParserLib) | Generates Markdown API reference pages from C# assemblies | ![](https://img.shields.io/github/stars/glennawatson/SourceDocParserLib?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/SourceDocParser?style=flat-square&label=) |
+
+### 🚀 Releases and Code Signing
+
+| Repository | Description | Stars | Downloads |
+|---|---|---|---|
+| [**GitReleaseNoteGenerator**](https://github.com/glennawatson/GitReleaseNoteGenerator) | Release notes from Git history, with Nerdbank.GitVersioning support | ![](https://img.shields.io/github/stars/glennawatson/GitReleaseNoteGenerator?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/GitReleaseNoteGenerator?style=flat-square&label=) |
+| [**SafeSign**](https://github.com/glennawatson/SafeSign) | Cross-platform code signing CLI and libraries with cloud KMS and HSM providers, shipped as Native AOT binaries | ![](https://img.shields.io/github/stars/glennawatson/SafeSign?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/SafeSign?style=flat-square&label=) |
+
+### 🎬 Documents and Media
 
 | Repository | Description | Stars | Downloads |
 |---|---|---|---|
 | [**HyperPDF**](https://github.com/glennawatson/HyperPDF) | A calm PDF viewer for Linux, Windows and macOS, designed for people with ADHD or autism and for low vision | ![](https://img.shields.io/github/stars/glennawatson/HyperPDF?style=flat-square&label=) | [Releases](https://github.com/glennawatson/HyperPDF/releases) |
 | [**HyperCodecs**](https://github.com/glennawatson/HyperCodecs) | Managed C# audio and video decoders (AAC, MP3, FLAC, Opus, Vorbis, H.264, H.265) with no native libraries | ![](https://img.shields.io/github/stars/glennawatson/HyperCodecs?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/HyperCodecs?style=flat-square&label=) |
-| [**SafeSign**](https://github.com/glennawatson/SafeSign) | Cross-platform code signing CLI and libraries with cloud KMS and HSM providers, shipped as Native AOT binaries | ![](https://img.shields.io/github/stars/glennawatson/SafeSign?style=flat-square&label=) | ![](https://img.shields.io/nuget/dt/SafeSign?style=flat-square&label=) |
+
+### 🤖 AI and Agents
+
+| Repository | Description | Stars | Downloads |
+|---|---|---|---|
+| [**CSharpAgentSkills**](https://github.com/glennawatson/CSharpAgentSkills) | Agent skills for C# and .NET: performance, async, TUnit, Roslyn analysis and rewriting, and verification | ![](https://img.shields.io/github/stars/glennawatson/CSharpAgentSkills?style=flat-square&label=) | – |
+| [**dotnet-mtp-coverage-mcp**](https://github.com/glennawatson/dotnet-mtp-coverage-mcp) | MCP server that lets agents analyse code coverage from Microsoft.Testing.Platform test projects | ![](https://img.shields.io/github/stars/glennawatson/dotnet-mtp-coverage-mcp?style=flat-square&label=) | – |
 | [**ClaudeConverter**](https://github.com/glennawatson/ClaudeConverter) | Native AOT compatibility layer that runs coding agents on other model providers | ![](https://img.shields.io/github/stars/glennawatson/ClaudeConverter?style=flat-square&label=) | – |
 
 ---
