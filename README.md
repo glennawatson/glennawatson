@@ -17,7 +17,7 @@
 
 ## 🏆 About Me
 
-- 🎖️ [**Microsoft MVP**](https://mvp.microsoft.com/en-US/PublicProfile/5001321) in Developer Technologies
+- 🎖️ [**Microsoft MVP**](https://mvp.microsoft.com/en-US/PublicProfile/5001321) in Developer Technologies since 2019
 - 🏛️ Former [**.NET Foundation**](https://dotnetfoundation.org/) Board Member (until Feb 2026)
 - ⚡ Lead maintainer of the **[ReactiveUI](https://github.com/reactiveui)** project, including Refit, Splat and Akavache
 - 📦 Author and maintainer of .NET packages with **300M+ combined downloads** on NuGet
