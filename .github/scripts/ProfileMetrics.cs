@@ -832,7 +832,7 @@ internal static class Badges
             .Append(CultureInfo.InvariantCulture, $"""<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="{height}" viewBox="0 0 {total} {height}" role="img" aria-label="{Cards.Escape(title)}">""")
             .Append(CultureInfo.InvariantCulture, $"""<title>{Cards.Escape(title)}</title>""")
             .Append(CultureInfo.InvariantCulture, $$"""<style>.label{font:600 {{fontSize}}px {{Cards.Font}};fill:{{theme.Text}}}.value{font:600 {{fontSize}}px {{Cards.Font}};fill:{{theme.Accent}}}</style>""")
-            .Append(CultureInfo.InvariantCulture, $"""<rect x="0.5" y="0.5" width="{total - 1}" height="{height - 1}" rx="6" fill="{theme.Background}" stroke="{theme.Border}"/>""")
+            .Append(CultureInfo.InvariantCulture, $"""<rect x="0.5" y="0.5" width="{total - 1}" height="{height - 1}" rx="6" fill="{theme.Background}" stroke="{BadgeBorder(theme)}"/>""")
             .Append(body)
             .Append("</svg>")
             .ToString();
@@ -864,9 +864,13 @@ internal static class Badges
         return new(1, (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""<image x="{x:0.#}" y="{y:0.#}" width="{s:0.#}" height="{s:0.#}" href="data:image/svg+xml;base64,{data}"/>"""));
     }
 
+    // Badges sit on the page background, so they take a stronger border than the cards to stand apart from it.
+    private static string BadgeBorder(Theme theme) => theme.Name == "dark" ? "#6e7681" : "#8c959f";
+
+    // The flag is drawn at three quarters of the icon height so the badge stays close to the size of its neighbours.
     private static BadgeIcon Pride() =>
-        new(2, static (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""
-            <svg x="{x:0.#}" y="{y:0.#}" width="{s * 2:0.#}" height="{s:0.#}" viewBox="0 0 28 14"><clipPath id="f"><rect width="28" height="14" rx="2"/></clipPath><g clip-path="url(#f)"><rect width="28" height="2.34" fill="#e40303"/><rect y="2.33" width="28" height="2.34" fill="#ff8c00"/><rect y="4.67" width="28" height="2.34" fill="#ffed00"/><rect y="7" width="28" height="2.34" fill="#008026"/><rect y="9.33" width="28" height="2.34" fill="#24408e"/><rect y="11.67" width="28" height="2.34" fill="#732982"/><path d="M0 0h7l7 7-7 7H0z" fill="#000"/><path d="M0 0h5.4l7 7-7 7H0z" fill="#613915"/><path d="M0 0h3.8l7 7-7 7H0z" fill="#5bcefa"/><path d="M0 0h2.2l7 7-7 7H0z" fill="#f5a9b8"/><path d="M0 0l7 7-7 7z" fill="#fff"/><path d="M0 1.6l5.4 5.4L0 12.4z" fill="#ffd800"/><circle cx="2.3" cy="7" r="1.4" fill="none" stroke="#7902aa" stroke-width="0.6"/></g></svg>
+        new(1.5, static (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""
+            <svg x="{x:0.#}" y="{y + (s * 0.125):0.#}" width="{s * 1.5:0.#}" height="{s * 0.75:0.#}" viewBox="0 0 28 14"><clipPath id="f"><rect width="28" height="14" rx="2"/></clipPath><g clip-path="url(#f)"><rect width="28" height="2.34" fill="#e40303"/><rect y="2.33" width="28" height="2.34" fill="#ff8c00"/><rect y="4.67" width="28" height="2.34" fill="#ffed00"/><rect y="7" width="28" height="2.34" fill="#008026"/><rect y="9.33" width="28" height="2.34" fill="#24408e"/><rect y="11.67" width="28" height="2.34" fill="#732982"/><path d="M0 0h7l7 7-7 7H0z" fill="#000"/><path d="M0 0h5.4l7 7-7 7H0z" fill="#613915"/><path d="M0 0h3.8l7 7-7 7H0z" fill="#5bcefa"/><path d="M0 0h2.2l7 7-7 7H0z" fill="#f5a9b8"/><path d="M0 0l7 7-7 7z" fill="#fff"/><path d="M0 1.6l5.4 5.4L0 12.4z" fill="#ffd800"/><circle cx="2.3" cy="7" r="1.4" fill="none" stroke="#7902aa" stroke-width="0.6"/></g></svg>
             """));
 
     private static BadgeIcon Infinity() =>
