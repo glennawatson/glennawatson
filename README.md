@@ -25,20 +25,14 @@
 - 🧰 Creator of **HyperPDF**, **HyperCodecs**, **SafeSign**, **NuStreamDocs** and **SourceDocParser**
 - 🌏 Based in Melbourne, Australia
 
-I build .NET libraries and the tooling around them. Most of my time goes into the ReactiveUI family: moving it to .NET 10 and .NET 11, making it trimming and Native AOT friendly, and replacing runtime reflection with source generators such as ReactiveUI.SourceGenerators, ReactiveUI.Binding and Splat.DI.SourceGenerator. Alongside that I write the StyleSharp, PerformanceSharp and SecuritySharp analyzers, HyperCodecs (managed C# audio and video decoders), HyperPDF (a PDF viewer designed for neurodivergent readers), SafeSign (cross-platform code signing), the NuStreamDocs documentation site generator, and agent skills for C# work.
-
 ## 🛠️ Tech I Work With
 
 <p>
-  <img src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET"/>
-  <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"/>
-  <img src="https://img.shields.io/badge/Roslyn-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Roslyn"/>
-  <img src="https://img.shields.io/badge/Native%20AOT-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Native AOT"/>
-  <img src="https://img.shields.io/badge/Reactive%20Extensions-B7178C?style=for-the-badge&logo=reactivex&logoColor=white" alt="Rx.NET"/>
-  <img src="https://img.shields.io/badge/ReactiveUI-EA4AAA?style=for-the-badge" alt="ReactiveUI"/>
-  <img src="https://img.shields.io/badge/Avalonia-8B44AC?style=for-the-badge" alt="Avalonia"/>
-  <img src="https://img.shields.io/badge/MAUI-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET MAUI"/>
-  <img src="https://img.shields.io/badge/WPF-0C54C2?style=for-the-badge&logo=windows&logoColor=white" alt="WPF"/>
+<img alt=".NET" src="https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">&nbsp;<img alt="C#" src="https://img.shields.io/badge/C%23-239120?style=for-the-badge">&nbsp;<img alt="Roslyn" src="https://img.shields.io/badge/Roslyn-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">&nbsp;<img alt="Source Generators" src="https://img.shields.io/badge/Source%20Generators-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">&nbsp;<img alt="Native AOT" src="https://img.shields.io/badge/Native%20AOT-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">&nbsp;<img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white">
+<br>
+<img alt="Rx.NET" src="https://img.shields.io/badge/Rx.NET-B7178C?style=for-the-badge&logo=reactivex&logoColor=white">&nbsp;<img alt="ReactiveUI" src="https://img.shields.io/badge/ReactiveUI-EA4AAA?style=for-the-badge">&nbsp;<img alt="TUnit" src="https://img.shields.io/badge/TUnit-2E7D32?style=for-the-badge">&nbsp;<img alt="BenchmarkDotNet" src="https://img.shields.io/badge/BenchmarkDotNet-D97706?style=for-the-badge">&nbsp;<img alt="SkiaSharp" src="https://img.shields.io/badge/SkiaSharp-0F766E?style=for-the-badge">&nbsp;<img alt="ONNX Runtime" src="https://img.shields.io/badge/ONNX%20Runtime-005CED?style=for-the-badge&logo=onnx&logoColor=white">
+<br>
+<img alt="Avalonia" src="https://img.shields.io/badge/Avalonia-8B44AC?style=for-the-badge">&nbsp;<img alt=".NET MAUI" src="https://img.shields.io/badge/.NET%20MAUI-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">&nbsp;<img alt="WPF" src="https://img.shields.io/badge/WPF-0C54C2?style=for-the-badge">&nbsp;<img alt="WinUI" src="https://img.shields.io/badge/WinUI-0078D4?style=for-the-badge">&nbsp;<img alt="Uno Platform" src="https://img.shields.io/badge/Uno%20Platform-159BFF?style=for-the-badge">&nbsp;<img alt="Blazor" src="https://img.shields.io/badge/Blazor-512BD4?style=for-the-badge&logo=blazor&logoColor=white">&nbsp;<img alt="ASP.NET Core" src="https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white">
 </p>
 
 ## 📦 Featured Projects
