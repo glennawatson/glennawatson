@@ -42,7 +42,6 @@ Directory.CreateDirectory(output);
 (string Name, Func<Theme, MetricsData, string> Render)[] cards =
 [
     ("overview", Cards.Overview),
-    ("calendar", Cards.Calendar),
     ("activity", Cards.Activity),
     ("weekdays", Cards.Weekdays),
     ("repositories", Cards.Repositories),
@@ -381,55 +380,6 @@ internal static class Cards
         return End(sb, theme, 270);
     }
 
-    public static string Calendar(Theme theme, MetricsData data)
-    {
-        const int cell = 11;
-        const int gap = 3;
-        const int left = 40;
-        const int top = 62;
-        var days = data.Days;
-        var first = days.Count > 0 ? days[0].Date : data.Generated;
-        var start = first.AddDays(-(int)first.DayOfWeek);
-        var weeks = ((days.Count > 0 ? days[^1].Date.DayNumber : start.DayNumber) - start.DayNumber) / 7 + 1;
-        var width = left + (weeks * (cell + gap)) + 25;
-        // Shades come from quartiles of the active days, like GitHub's own calendar, so one huge day does not wash out the rest.
-        var active = days.Where(static d => d.Count > 0).Select(static d => d.Count).Order().ToArray();
-        int[] thresholds = active.Length == 0
-            ? [1, 1, 1]
-            : [active[active.Length / 4], active[active.Length / 2], active[active.Length * 3 / 4]];
-
-        var sb = Start(theme, width, 200, $"{Number(data.TotalContributions)} contributions in the last year");
-        var lastMonth = -1;
-        foreach (var day in days)
-        {
-            var week = (day.Date.DayNumber - start.DayNumber) / 7;
-            var x = left + (week * (cell + gap));
-            var y = top + ((int)day.Date.DayOfWeek * (cell + gap));
-            if (day.Date.Month != lastMonth && day.Date.Day <= 7)
-            {
-                lastMonth = day.Date.Month;
-                sb.Append(CultureInfo.InvariantCulture, $"""<text x="{x}" y="{top - 8}" class="small">{day.Date.ToString("MMM", CultureInfo.InvariantCulture)}</text>""");
-            }
-
-            sb.Append(CultureInfo.InvariantCulture, $"""<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{theme.Heat[Level(day.Count, thresholds)]}"><title>{day.Date:yyyy-MM-dd}: {day.Count}</title></rect>""");
-        }
-
-        foreach (var (label, row) in new[] { ("Mon", 1), ("Wed", 3), ("Fri", 5) })
-        {
-            sb.Append(CultureInfo.InvariantCulture, $"""<text x="25" y="{top + (row * (cell + gap)) + 9}" class="small">{label}</text>""");
-        }
-
-        var legendX = width - 25 - (5 * (cell + gap)) - 60;
-        sb.Append(CultureInfo.InvariantCulture, $"""<text x="{legendX - 6}" y="{top + 117}" text-anchor="end" class="small">Less</text>""");
-        for (var level = 0; level < 5; level++)
-        {
-            sb.Append(CultureInfo.InvariantCulture, $"""<rect x="{legendX + (level * (cell + gap))}" y="{top + 108}" width="{cell}" height="{cell}" rx="2" fill="{theme.Heat[level]}"/>""");
-        }
-
-        sb.Append(CultureInfo.InvariantCulture, $"""<text x="{legendX + (5 * (cell + gap)) + 4}" y="{top + 117}" class="small">More</text>""");
-        return End(sb, theme, 200);
-    }
-
     public static string Activity(Theme theme, MetricsData data)
     {
         const int width = 990;
@@ -576,15 +526,6 @@ internal static class Cards
         sb.Append(CultureInfo.InvariantCulture, $"""<text x="25" y="{height - 8}" class="small" opacity="0.8">Updated {DateTime.UtcNow:d MMM yyyy}</text>""")
           .Append("</svg>")
           .ToString();
-
-    private static int Level(int count, int[] thresholds) => count switch
-    {
-        0 => 0,
-        _ when count <= thresholds[0] => 1,
-        _ when count <= thresholds[1] => 2,
-        _ when count <= thresholds[2] => 3,
-        _ => 4,
-    };
 
     // Rounds an axis maximum up to 1, 2 or 5 times a power of ten so the grid lines land on readable values.
     private static int NiceCeiling(int value)
