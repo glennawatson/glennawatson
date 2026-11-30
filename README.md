@@ -2,14 +2,19 @@
 
 # 👋 Hi, I'm Glenn Watson
 
-[![Microsoft MVP](https://img.shields.io/badge/Microsoft%20MVP-Developer%20Technologies-blue?style=for-the-badge&logo=microsoft&logoColor=white)](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
-[![Sponsor](https://img.shields.io/badge/-Sponsor-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/glennawatson)
+### ⚡ .NET libraries &nbsp;·&nbsp; ⚙️ Source generators &nbsp;·&nbsp; 🔍 Roslyn analyzers
 
-**Lead maintainer of [ReactiveUI](https://github.com/reactiveui)** · 550M+ NuGet downloads · 24k+ GitHub stars · .NET libraries, source generators and Roslyn analyzers · Melbourne, Australia 🇦🇺 · ♾️ 🏳️‍🌈
+<a href="https://mvp.microsoft.com/en-US/PublicProfile/5001321"><img alt="Microsoft MVP since 2019" src="https://img.shields.io/badge/Microsoft_MVP-since_2019-0078D4?style=for-the-badge&logo=microsoft&logoColor=white"></a>
+<a href="https://github.com/reactiveui"><img alt="ReactiveUI lead maintainer" src="https://img.shields.io/badge/ReactiveUI-lead_maintainer-EA4AAA?style=for-the-badge&logo=github&logoColor=white"></a>
+<a href="https://www.nuget.org/profiles/glennawatson"><img alt="550M+ NuGet downloads" src="https://img.shields.io/badge/NuGet-550M%2B_downloads-004880?style=for-the-badge&logo=nuget&logoColor=white"></a>
+<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><img alt="24k+ GitHub stars" src="https://img.shields.io/badge/GitHub-24k%2B_stars-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 
-[![Blog](https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat&logo=rss&logoColor=white)](https://glennwatson.net)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/glennawatson)
-[![GitHub followers](https://img.shields.io/github/followers/glennawatson?style=flat&logo=github&label=Followers)](https://github.com/glennawatson)
+<a href="https://glennwatson.net"><img alt="Blog" src="https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat-square&logo=rss&logoColor=white"></a>
+<a href="https://linkedin.com/in/glennawatson"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-glennawatson-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
+<a href="https://github.com/glennawatson"><img alt="GitHub followers" src="https://img.shields.io/github/followers/glennawatson?style=flat-square&logo=github&label=Followers&color=181717"></a>
+<a href="https://github.com/sponsors/glennawatson"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-❤-EA4AAA?style=flat-square&logo=github-sponsors&logoColor=white"></a>
+
+📍 Melbourne, Australia 🇦🇺 &nbsp;·&nbsp; ♾️ &nbsp;·&nbsp; 🏳️‍🌈
 
 </div>
 
@@ -130,8 +135,6 @@ Refit also generates its HttpClient implementations at compile time.
 <a href="https://github.com/glennawatson?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/glennawatson/glennawatson/metrics/assets/metrics/weekdays-dark.svg"><img alt="Contributions by day of the week" src="https://raw.githubusercontent.com/glennawatson/glennawatson/metrics/assets/metrics/weekdays-light.svg" width="49%"></picture></a>
 
 **More stats:** [GitHub profile](https://github.com/glennawatson) · [NuGet packages](https://www.nuget.org/profiles/glennawatson) · [ReactiveUI packages](https://www.nuget.org/profiles/reactiveui) · [ReactiveUI on GitHub](https://github.com/reactiveui) · [Sponsors](https://github.com/sponsors/glennawatson)
-
-<sub>Generated daily by <a href="./.github/scripts/ProfileMetrics.cs">a C# script</a> from the GitHub and NuGet APIs. The cards follow your light or dark theme, and each one links to its source.</sub>
 
 </div>
 
