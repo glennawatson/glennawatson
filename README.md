@@ -118,10 +118,6 @@ Refit also generates its HttpClient implementations at compile time.
 
 [![GitHub Streak](https://streak-stats.demolab.com?user=glennawatson&hide_border=true&theme=tokyonight)](https://git.io/streak-stats)
 
-[![Glenn's activity graph](https://github-readme-activity-graph.vercel.app/graph?username=glennawatson&theme=tokyo-night&hide_border=true&area=true)](https://github.com/Ashutosh00710/github-readme-activity-graph)
-
-[![Trophies](https://github-profile-trophy.vercel.app/?username=glennawatson&theme=tokyonight&no-frame=true&row=1&column=7)](https://github.com/ryo-ma/github-profile-trophy)
-
 </div>
 
 ---
