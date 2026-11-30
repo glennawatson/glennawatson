@@ -19,12 +19,14 @@
 
 - 🎖️ [**Microsoft MVP**](https://mvp.microsoft.com/en-US/PublicProfile/5001321) in Developer Technologies since 2019
 - 🏛️ Former [**.NET Foundation**](https://dotnetfoundation.org/) Board Member (until Feb 2026)
-- ⚡ Lead maintainer of the **[ReactiveUI](https://github.com/reactiveui)** project, including Refit, Splat and Akavache
-- 📦 Author and maintainer of .NET packages with **300M+ combined downloads** on NuGet
+- ⚡ Lead maintainer of the **[ReactiveUI](https://github.com/reactiveui)** project: **Refit**, **ReactiveUI**, **Splat**, **Akavache**, **Primitives**, **Fusillade**, **Punchclock** and **ReactiveUI.Validation**
+- ⚙️ Author of the **ReactiveUI.SourceGenerators**, **ReactiveUI.Binding** and **Splat.DI.SourceGenerator** source generators
+- 📦 Author and maintainer of .NET packages with **550M+ combined downloads** on NuGet
 - 🔍 Author of the **StyleSharp**, **PerformanceSharp**, **SecuritySharp** and **PublicApiSharp** Roslyn analyzers
+- 🧰 Creator of **HyperPDF**, **HyperCodecs**, **SafeSign**, **NuStreamDocs** and **SourceDocParser**
 - 🌏 Based in Melbourne, Australia
 
-I build .NET libraries and the tooling around them. Most of my time goes into the ReactiveUI family: moving it to .NET 10 and .NET 11, making it trimming and Native AOT friendly, and replacing runtime reflection with source generators. Alongside that I write Roslyn analyzers, managed C# codecs, a PDF viewer designed for neurodivergent readers, a cross-platform code signing tool, documentation generators, and agent skills for C# work.
+I build .NET libraries and the tooling around them. Most of my time goes into the ReactiveUI family: moving it to .NET 10 and .NET 11, making it trimming and Native AOT friendly, and replacing runtime reflection with source generators such as ReactiveUI.SourceGenerators, ReactiveUI.Binding and Splat.DI.SourceGenerator. Alongside that I write the StyleSharp, PerformanceSharp and SecuritySharp analyzers, HyperCodecs (managed C# audio and video decoders), HyperPDF (a PDF viewer designed for neurodivergent readers), SafeSign (cross-platform code signing), the NuStreamDocs documentation site generator, and agent skills for C# work.
 
 ---
 
@@ -114,9 +116,20 @@ Refit also generates its HttpClient implementations at compile time.
 
 <div align="center">
 
-<img alt="Most-used languages across my public repositories" src="./assets/top-languages.svg" width="495"/>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/overview-dark.svg"><img alt="GitHub activity overview" src="./assets/metrics/overview-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/nuget-dark.svg"><img alt="NuGet downloads by package" src="./assets/metrics/nuget-light.svg" width="49%"></picture>
 
-[![GitHub Streak](https://streak-stats.demolab.com?user=glennawatson&hide_border=true&theme=tokyonight)](https://git.io/streak-stats)
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/calendar-dark.svg"><img alt="Contribution calendar for the last year" src="./assets/metrics/calendar-light.svg" width="99%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/activity-dark.svg"><img alt="Contributions in the last 31 days" src="./assets/metrics/activity-light.svg" width="99%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/stars-dark.svg"><img alt="Most starred repositories" src="./assets/metrics/stars-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/repositories-dark.svg"><img alt="Repositories with the most commits this year" src="./assets/metrics/repositories-light.svg" width="49%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/languages-dark.svg"><img alt="Most used languages" src="./assets/metrics/languages-light.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/weekdays-dark.svg"><img alt="Contributions by day of the week" src="./assets/metrics/weekdays-light.svg" width="49%"></picture>
+
+<sub>Generated daily by <a href="./.github/scripts/ProfileMetrics.cs">a C# script</a> from the GitHub and NuGet APIs. The cards follow your light or dark theme.</sub>
 
 </div>
 
