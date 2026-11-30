@@ -63,7 +63,19 @@ foreach (var (name, render) in cards)
     }
 }
 
-Console.WriteLine($"Wrote {cards.Length * 2} cards to {output}");
+var projects = await ProjectStats.LoadAsync(http, token, Projects.All, cancellationToken).ConfigureAwait(false);
+var badges = Badges.All(data, projects, Path.Combine(root, ".github", "scripts", "logos"));
+foreach (var (name, render) in badges)
+{
+    foreach (var theme in new[] { Theme.Light, Theme.Dark })
+    {
+        var svg = render(theme);
+        _ = XDocument.Parse(svg);
+        await File.WriteAllTextAsync(Path.Combine(output, $"badge-{name}-{theme.Name}.svg"), svg, new UTF8Encoding(false), cancellationToken).ConfigureAwait(false);
+    }
+}
+
+Console.WriteLine($"Wrote {cards.Length * 2} cards and {badges.Count * 2} badges to {output}");
 if (publish)
 {
     await Git.PublishAsync(root, output, "metrics", "assets/metrics", "chore: refresh profile metrics", cancellationToken).ConfigureAwait(false);
@@ -340,7 +352,7 @@ internal sealed class MetricsData
 /// <summary>Renders the cards.</summary>
 internal static class Cards
 {
-    private const string Font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
+    internal const string Font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 
     public static string Overview(Theme theme, MetricsData data)
     {
@@ -589,7 +601,7 @@ internal static class Cards
         return 10 * magnitude;
     }
 
-    private static string Number(long value) => value switch
+    internal static string Number(long value) => value switch
     {
         >= 1_000_000 => (value / 1_000_000.0).ToString("0.#", CultureInfo.InvariantCulture) + "M",
         >= 10_000 => (value / 1_000.0).ToString("0.#", CultureInfo.InvariantCulture) + "k",
@@ -600,7 +612,7 @@ internal static class Cards
 
     private static string Shorten(string value, int length) => value.Length <= length ? value : value[..(length - 1)] + "...";
 
-    private static string Escape(string value) =>
+    internal static string Escape(string value) =>
         value.Replace("&", "&amp;", StringComparison.Ordinal)
             .Replace("<", "&lt;", StringComparison.Ordinal)
             .Replace(">", "&gt;", StringComparison.Ordinal)
@@ -617,7 +629,248 @@ internal static class Icons
     public const string Issue = "M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z";
     public const string Repo = "M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8Z";
     public const string Flame = "M9.533.753V.752c.217 2.385 1.463 3.626 2.653 4.81C13.37 6.74 14.498 7.863 14.498 10c0 3.5-3 6-6.5 6S1.5 13.512 1.5 10c0-1.298.536-2.56 1.425-3.286.376-.308.862 0 1.035.454C4.46 8.487 5.581 8.419 6 8c.282-.282.341-.811-.003-1.5C4.34 3.187 7.035.75 8.77.146c.39-.137.726.204.763.607Z";
-    public const string Trophy = "M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.1.573.209.828.353l.024.014c.276.158.592.384.808.75H13.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5h1.272c.216-.366.532-.592.808-.75l.024-.014c.255-.144.545-.253.828-.353.156-.057.287-.14.373-.227.084-.084.109-.154.114-.204l.144-1.446a5.015 5.015 0 0 1-2.772-3.117Z";
+    public const string Star = "M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z";
+    public const string Download = "M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14ZM7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z";
+    public const string Tag = "M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z";
+    public const string Location = "m12.596 11.596-3.535 3.536a1.5 1.5 0 0 1-2.122 0l-3.535-3.536a6.5 6.5 0 1 1 9.192-9.193 6.5 6.5 0 0 1 0 9.193Zm-1.06-8.132v-.001a5 5 0 1 0-7.072 7.072L8 14.07l3.536-3.534a5 5 0 0 0 0-7.072ZM8 9a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 9Z";
+    public const string Stopwatch = "M5.75.75A.75.75 0 0 1 6.5 0h3a.75.75 0 0 1 0 1.5h-.75v1l-.001.041a6.724 6.724 0 0 1 3.464 1.435l.007-.006.75-.75a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734l-.75.75-.006.007a6.75 6.75 0 1 1-10.548 0L2.72 5.03l-.75-.75a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l.75.75.007.006A6.72 6.72 0 0 1 7.25 2.541V1.5H6.5a.75.75 0 0 1-.75-.75ZM8 14.5a5.25 5.25 0 1 0-.001-10.501A5.25 5.25 0 0 0 8 14.5Zm.389-6.7 1.33-1.33a.75.75 0 1 1 1.061 1.06L9.45 8.861A1.503 1.503 0 0 1 8 10.75a1.499 1.499 0 1 1 .389-2.95Z";
+    public const string Paintbrush = "M11.134 1.535c.7-.509 1.416-.942 2.076-1.155.649-.21 1.463-.267 2.069.34.603.601.568 1.411.368 2.07-.202.668-.624 1.39-1.125 2.096-1.011 1.424-2.496 2.987-3.775 4.249-1.098 1.084-2.132 1.839-3.04 2.3a3.744 3.744 0 0 1-1.055 3.217c-.431.431-1.065.691-1.657.861-.614.177-1.294.287-1.914.357A21.151 21.151 0 0 1 .797 16H.743l.007-.75H.749L.742 16a.75.75 0 0 1-.743-.742l.743-.008-.742.007v-.054a21.25 21.25 0 0 1 .13-2.284c.067-.647.187-1.287.358-1.914.17-.591.43-1.226.86-1.657a3.746 3.746 0 0 1 3.227-1.054c.466-.893 1.225-1.907 2.314-2.982 1.271-1.255 2.833-2.75 4.245-3.777ZM1.62 13.089c-.051.464-.086.929-.104 1.395.466-.018.932-.053 1.396-.104a10.511 10.511 0 0 0 1.668-.309c.526-.151.856-.325 1.011-.48a2.25 2.25 0 1 0-3.182-3.182c-.155.155-.329.485-.48 1.01a10.515 10.515 0 0 0-.309 1.67Zm10.396-10.34c-1.224.89-2.605 2.189-3.822 3.384l1.718 1.718c1.21-1.205 2.51-2.597 3.387-3.833.47-.662.78-1.227.912-1.662.134-.444.032-.551.009-.575h-.001V1.78c-.014-.014-.113-.113-.548.027-.432.14-.995.462-1.655.901Zm-4.832 7.266-.001.001a9.859 9.859 0 0 0 1.63-1.142L7.155 7.216a9.7 9.7 0 0 0-1.161 1.607c.482.302.889.71 1.19 1.192Z";
+    public const string Trophy ="M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.1.573.209.828.353l.024.014c.276.158.592.384.808.75H13.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5h1.272c.216-.366.532-.592.808-.75l.024-.014c.255-.144.545-.253.828-.353.156-.057.287-.14.373-.227.084-.084.109-.154.114-.204l.144-1.446a5.015 5.015 0 0 1-2.772-3.117Z";
+}
+
+/// <summary>A featured project: its repository and, when it ships one, its main NuGet package.</summary>
+internal sealed record Project(string Key, string Repository, string? Package);
+
+/// <summary>The live numbers for one featured project.</summary>
+internal sealed record ProjectNumbers(long Stars, string? Version, long? Downloads);
+
+/// <summary>The projects in the README's project tables.</summary>
+internal static class Projects
+{
+    public static Project[] All { get; } =
+    [
+        new("refit", "reactiveui/refit", "Refit"),
+        new("reactiveui", "reactiveui/ReactiveUI", "ReactiveUI"),
+        new("primitives", "reactiveui/Primitives", "ReactiveUI.Primitives"),
+        new("splat", "reactiveui/splat", "Splat"),
+        new("akavache", "reactiveui/Akavache", "Akavache"),
+        new("validation", "reactiveui/ReactiveUI.Validation", "ReactiveUI.Validation"),
+        new("sourcegenerators", "reactiveui/ReactiveUI.SourceGenerators", "ReactiveUI.SourceGenerators"),
+        new("binding", "reactiveui/ReactiveUI.SourceGenerators", "ReactiveUI.Binding"),
+        new("splatdi", "reactiveui/Splat.DI.SourceGenerator", "Splat.DependencyInjection.SourceGenerator"),
+        new("observableevents", "reactiveui/Primitives", "ReactiveUI.Primitives.ObservableEvents"),
+        new("analyzers", "glennawatson/RoslynCommonAnalyzers", "StyleSharp.Analyzers"),
+        new("publicapisharp", "glennawatson/PublicApiRoslynGenerator", "PublicApiSharp.Analyzers"),
+        new("nustreamdocs", "glennawatson/NuStreamDocs", "NuStreamDocs"),
+        new("sourcedocparser", "glennawatson/SourceDocParserLib", "SourceDocParser"),
+        new("gitreleasenotes", "glennawatson/GitReleaseNoteGenerator", "GitReleaseNoteGenerator"),
+        new("safesign", "glennawatson/SafeSign", "SafeSign"),
+        new("hyperpdf", "glennawatson/HyperPDF", null),
+        new("hypercodecs", "glennawatson/HyperCodecs", "HyperCodecs"),
+        new("agentskills", "glennawatson/CSharpAgentSkills", null),
+        new("mtpcoverage", "glennawatson/dotnet-mtp-coverage-mcp", null),
+        new("claudeconverter", "glennawatson/ClaudeConverter", null),
+    ];
+}
+
+/// <summary>Loads stars from GitHub and the version and downloads from NuGet, or the latest GitHub release.</summary>
+internal static class ProjectStats
+{
+    public static async Task<Dictionary<string, ProjectNumbers>> LoadAsync(HttpClient http, string token, Project[] projects, CancellationToken cancellationToken)
+    {
+        var result = new Dictionary<string, ProjectNumbers>(StringComparer.Ordinal);
+        foreach (var project in projects)
+        {
+            var repo = await GetAsync(http, token, $"https://api.github.com/repos/{project.Repository}", cancellationToken).ConfigureAwait(false);
+            var stars = (long?)repo?["stargazers_count"] ?? 0;
+            string? version = null;
+            long? downloads = null;
+            if (project.Package is not null)
+            {
+                var search = await GetAsync(http, null, $"https://azuresearch-usnc.nuget.org/query?q=packageid:{Uri.EscapeDataString(project.Package)}&prerelease=false&semVerLevel=2.0.0", cancellationToken).ConfigureAwait(false);
+                var package = search?["data"]?.AsArray().FirstOrDefault(p => string.Equals((string?)p!["id"], project.Package, StringComparison.OrdinalIgnoreCase));
+                version = (string?)package?["version"];
+                downloads = (long?)package?["totalDownloads"];
+            }
+            else
+            {
+                var release = await GetAsync(http, token, $"https://api.github.com/repos/{project.Repository}/releases/latest", cancellationToken).ConfigureAwait(false);
+                version = ((string?)release?["tag_name"])?.TrimStart('v');
+            }
+
+            result[project.Key] = new ProjectNumbers(stars, version, downloads);
+        }
+
+        return result;
+    }
+
+    private static async Task<JsonNode?> GetAsync(HttpClient http, string? token, string url, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        if (token is not null)
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        }
+
+        using var response = await http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+
+        // A repository with no release, or a package missing from NuGet, leaves that number blank.
+        return response.IsSuccessStatusCode
+            ? JsonNode.Parse(await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false))
+            : null;
+    }
+}
+
+/// <summary>An icon drawn at the left of a badge: its width at a given height, and its markup.</summary>
+internal sealed record BadgeIcon(double AspectRatio, Func<Theme, double, double, double, string> Draw);
+
+/// <summary>Renders the page's badges in the same palette and font as the metric cards.</summary>
+internal static class Badges
+{
+    public static List<(string Name, Func<Theme, string> Render)> All(MetricsData data, Dictionary<string, ProjectNumbers> projects, string logoDirectory)
+    {
+        var reactiveUi = Logo(Path.Combine(logoDirectory, "reactiveui.svg"));
+        var uno = Logo(Path.Combine(logoDirectory, "uno.svg"));
+        var tunit = Logo(Path.Combine(logoDirectory, "tunit.svg"));
+        var dotnet = Brand(BrandIcons.Dotnet, "#512bd4", "#a89cf7");
+        var windows = Brand(BrandIcons.Windows, "#0078d4", "#4cc2ff");
+
+        var list = new List<(string, Func<Theme, string>)>
+        {
+            ("mvp", t => Pill(t, windows, "Microsoft MVP", "since 2019")),
+            ("lead", t => Pill(t, reactiveUi, "ReactiveUI", "lead maintainer")),
+            ("downloads", t => Pill(t, Brand(BrandIcons.Nuget, "#004880", "#3ea6ff"), "NuGet", $"{Cards.Number(data.NuGetDownloads)} downloads")),
+            ("stars", t => Pill(t, Octicon(Icons.Star, "#bf8700", "#e3b341"), "GitHub", $"{Cards.Number(data.OwnStars + data.OrganizationStars)} stars")),
+            ("location", t => Pill(t, Octicon(Icons.Location, null, null), "Melbourne, Australia", null)),
+            ("pride", t => Pill(t, Pride(), null, null)),
+            ("neurodiversity", t => Pill(t, Infinity(), null, null)),
+            ("blog", t => Pill(t, Brand(BrandIcons.Rss, "#e36209", "#ffa657"), "glennwatson.net", null)),
+            ("linkedin", t => Pill(t, Brand(BrandIcons.Linkedin, "#0a66c2", "#58a6ff"), "LinkedIn", null)),
+            ("followers", t => Pill(t, Brand(BrandIcons.Github, null, null), "Followers", Cards.Number(data.Followers))),
+            ("sponsor", t => Pill(t, Brand(BrandIcons.Githubsponsors, "#bf3989", "#db61a2"), "Sponsor", null)),
+            ("tech-dotnet", t => Pill(t, dotnet, ".NET", null)),
+            ("tech-csharp", t => Pill(t, Brand(BrandIcons.Csharp, "#512bd4", "#a89cf7"), "C#", null)),
+            ("tech-roslyn", t => Pill(t, dotnet, "Roslyn", null)),
+            ("tech-sourcegenerators", t => Pill(t, dotnet, "Source Generators", null)),
+            ("tech-nativeaot", t => Pill(t, dotnet, "Native AOT", null)),
+            ("tech-githubactions", t => Pill(t, Brand(BrandIcons.Githubactions, "#2088ff", "#58a6ff"), "GitHub Actions", null)),
+            ("tech-rx", t => Pill(t, Brand(BrandIcons.Reactivex, "#b7178c", "#e75bbd"), "Rx.NET", null)),
+            ("tech-reactiveui", t => Pill(t, reactiveUi, "ReactiveUI", null)),
+            ("tech-tunit", t => Pill(t, tunit, "TUnit", null)),
+            ("tech-benchmarkdotnet", t => Pill(t, Octicon(Icons.Stopwatch, null, null), "BenchmarkDotNet", null)),
+            ("tech-skiasharp", t => Pill(t, Octicon(Icons.Paintbrush, null, null), "SkiaSharp", null)),
+            ("tech-onnx", t => Pill(t, Brand(BrandIcons.Onnx, "#005ced", "#58a6ff"), "ONNX Runtime", null)),
+            ("tech-avalonia", t => Pill(t, Brand(BrandIcons.Avaloniaui, "#8b44ac", "#c297db"), "Avalonia", null)),
+            ("tech-maui", t => Pill(t, dotnet, ".NET MAUI", null)),
+            ("tech-wpf", t => Pill(t, windows, "WPF", null)),
+            ("tech-winui", t => Pill(t, windows, "WinUI", null)),
+            ("tech-uno", t => Pill(t, uno, "Uno Platform", null)),
+            ("tech-blazor", t => Pill(t, Brand(BrandIcons.Blazor, "#512bd4", "#a89cf7"), "Blazor", null)),
+            ("tech-aspnetcore", t => Pill(t, dotnet, "ASP.NET Core", null)),
+        };
+
+        foreach (var (key, numbers) in projects)
+        {
+            list.Add(($"{key}-stars", t => Pill(t, Octicon(Icons.Star, "#bf8700", "#e3b341"), null, Cards.Number(numbers.Stars), small: true)));
+            list.Add(($"{key}-version", t => Pill(t, Octicon(Icons.Tag, null, null), null, numbers.Version is null ? "–" : $"v{numbers.Version}", small: true)));
+            list.Add(($"{key}-downloads", t => Pill(t, Octicon(Icons.Download, null, null), null, numbers.Downloads is null ? "–" : Cards.Number(numbers.Downloads.Value), small: true)));
+        }
+
+        return list;
+    }
+
+    /// <summary>Draws a rounded badge: an optional icon, an optional label, and an optional value in the accent colour.</summary>
+    public static string Pill(Theme theme, BadgeIcon? icon, string? label, string? value, bool small = false)
+    {
+        var height = small ? 22 : 28;
+        var fontSize = small ? 11 : 12;
+        var iconHeight = small ? 14.0 : 16.0;
+        var padding = small ? 8.0 : 10.0;
+        var x = padding;
+        var body = new StringBuilder();
+
+        if (icon is not null)
+        {
+            var iconWidth = iconHeight * icon.AspectRatio;
+            body.Append(icon.Draw(theme, x, (height - iconHeight) / 2, iconHeight));
+            x += iconWidth;
+            if (label is not null || value is not null)
+            {
+                x += 6;
+            }
+        }
+
+        var baseline = (height / 2.0) + (fontSize * 0.36);
+        if (label is not null)
+        {
+            var width = TextWidth(label, fontSize);
+            body.Append(CultureInfo.InvariantCulture, $"""<text x="{x:0.#}" y="{baseline:0.#}" class="label" textLength="{width:0.#}" lengthAdjust="spacingAndGlyphs">{Cards.Escape(label)}</text>""");
+            x += width;
+            if (value is not null)
+            {
+                body.Append(CultureInfo.InvariantCulture, $"""<line x1="{x + 7:0.#}" x2="{x + 7:0.#}" y1="{height * 0.28:0.#}" y2="{height * 0.72:0.#}" stroke="{theme.Border}"/>""");
+                x += 14;
+            }
+        }
+
+        if (value is not null)
+        {
+            var width = TextWidth(value, fontSize);
+            body.Append(CultureInfo.InvariantCulture, $"""<text x="{x:0.#}" y="{baseline:0.#}" class="value" textLength="{width:0.#}" lengthAdjust="spacingAndGlyphs">{Cards.Escape(value)}</text>""");
+            x += width;
+        }
+
+        var total = Math.Ceiling(x + padding);
+        var title = string.Join(" ", new[] { label, value }.Where(static s => s is not null));
+        return new StringBuilder()
+            .Append(CultureInfo.InvariantCulture, $"""<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="{height}" viewBox="0 0 {total} {height}" role="img" aria-label="{Cards.Escape(title)}">""")
+            .Append(CultureInfo.InvariantCulture, $"""<title>{Cards.Escape(title)}</title>""")
+            .Append(CultureInfo.InvariantCulture, $$"""<style>.label{font:600 {{fontSize}}px {{Cards.Font}};fill:{{theme.Text}}}.value{font:600 {{fontSize}}px {{Cards.Font}};fill:{{theme.Accent}}}</style>""")
+            .Append(CultureInfo.InvariantCulture, $"""<rect x="0.5" y="0.5" width="{total - 1}" height="{height - 1}" rx="6" fill="{theme.Background}" stroke="{theme.Border}"/>""")
+            .Append(body)
+            .Append("</svg>")
+            .ToString();
+    }
+
+    // There are no font metrics here, so widths come from per-character estimates and textLength keeps the text inside them.
+    private static double TextWidth(string text, int fontSize) =>
+        text.Sum(static c => c switch
+        {
+            ' ' => 0.3,
+            '.' or ',' or ':' or 'i' or 'l' or 'I' or 'j' or '\'' => 0.3,
+            'f' or 't' or 'r' => 0.42,
+            'm' or 'w' or 'M' or 'W' => 0.85,
+            >= 'A' and <= 'Z' => 0.66,
+            >= '0' and <= '9' => 0.6,
+            '#' or '+' => 0.65,
+            _ => 0.56,
+        }) * fontSize;
+
+    private static BadgeIcon Brand(string path, string? light, string? dark) =>
+        new(1, (t, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""<svg x="{x:0.#}" y="{y:0.#}" width="{s:0.#}" height="{s:0.#}" viewBox="0 0 24 24"><path d="{path}" fill="{Pick(t, light, dark)}"/></svg>"""));
+
+    private static BadgeIcon Octicon(string path, string? light, string? dark) =>
+        new(1, (t, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""<svg x="{x:0.#}" y="{y:0.#}" width="{s:0.#}" height="{s:0.#}" viewBox="0 0 16 16"><path d="{path}" fill="{Pick(t, light, dark)}"/></svg>"""));
+
+    private static BadgeIcon Logo(string file)
+    {
+        var data = Convert.ToBase64String(File.ReadAllBytes(file));
+        return new(1, (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""<image x="{x:0.#}" y="{y:0.#}" width="{s:0.#}" height="{s:0.#}" href="data:image/svg+xml;base64,{data}"/>"""));
+    }
+
+    private static BadgeIcon Pride() =>
+        new(2, static (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""
+            <svg x="{x:0.#}" y="{y:0.#}" width="{s * 2:0.#}" height="{s:0.#}" viewBox="0 0 28 14"><clipPath id="f"><rect width="28" height="14" rx="2"/></clipPath><g clip-path="url(#f)"><rect width="28" height="2.34" fill="#e40303"/><rect y="2.33" width="28" height="2.34" fill="#ff8c00"/><rect y="4.67" width="28" height="2.34" fill="#ffed00"/><rect y="7" width="28" height="2.34" fill="#008026"/><rect y="9.33" width="28" height="2.34" fill="#24408e"/><rect y="11.67" width="28" height="2.34" fill="#732982"/><path d="M0 0h7l7 7-7 7H0z" fill="#000"/><path d="M0 0h5.4l7 7-7 7H0z" fill="#613915"/><path d="M0 0h3.8l7 7-7 7H0z" fill="#5bcefa"/><path d="M0 0h2.2l7 7-7 7H0z" fill="#f5a9b8"/><path d="M0 0l7 7-7 7z" fill="#fff"/><path d="M0 1.6l5.4 5.4L0 12.4z" fill="#ffd800"/><circle cx="2.3" cy="7" r="1.4" fill="none" stroke="#7902aa" stroke-width="0.6"/></g></svg>
+            """));
+
+    private static BadgeIcon Infinity() =>
+        new(1.6, static (_, x, y, s) => string.Create(CultureInfo.InvariantCulture, $"""
+            <svg x="{x:0.#}" y="{y:0.#}" width="{s * 1.6:0.#}" height="{s:0.#}" viewBox="0 0 26 16"><linearGradient id="n" x1="0" x2="1"><stop offset="0" stop-color="#ff3b30"/><stop offset=".2" stop-color="#ff9500"/><stop offset=".4" stop-color="#ffcc00"/><stop offset=".6" stop-color="#34c759"/><stop offset=".8" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient><path d="M6.3 3.5C3.7 3.5 1.7 5.5 1.7 8s2 4.5 4.6 4.5c3.6 0 5.1-2.9 6.7-4.5 1.6-1.6 3.1-4.5 6.7-4.5 2.6 0 4.6 2 4.6 4.5s-2 4.5-4.6 4.5c-3.6 0-5.1-2.9-6.7-4.5-1.6-1.6-3.1-4.5-6.7-4.5z" fill="none" stroke="url(#n)" stroke-width="2.4" stroke-linecap="round"/></svg>
+            """));
+
+    // A null colour falls back to the theme's text colour, so monochrome glyphs follow light and dark mode.
+    private static string Pick(Theme theme, string? light, string? dark) =>
+        (theme.Name == "dark" ? dark : light) ?? theme.Text;
 }
 
 /// <summary>Publishes generated files to a branch from the workflow.</summary>
@@ -682,4 +935,34 @@ internal static class Git
             ? throw new InvalidOperationException($"git {string.Join(' ', arguments)} exited with {process.ExitCode}.")
             : process.ExitCode;
     }
+}
+
+/// <summary>24x24 Simple Icons paths (CC0) for the brand badges.</summary>
+internal static class BrandIcons
+{
+    public const string Avaloniaui = "M12.034 8.208c-2.003 0-3.627 1.696-3.627 3.789s1.624 3.789 3.627 3.789 3.627-1.697 3.627-3.79-1.624-3.788-3.627-3.788m-7.392 2.067c.72.211 1.248.902 1.248 1.722s-.528 1.51-1.248 1.721c.752 3.54 3.776 6.188 7.392 6.188 1.316 0 2.554-.35 3.632-.967v.914h3.94v-7.528a5 5 0 0 0 0-.224v-.104c0-4.369-3.39-7.91-7.572-7.91-3.616 0-6.64 2.648-7.392 6.188m-.5 2.982c.67 0 1.212-.567 1.212-1.266s-.542-1.265-1.212-1.265-1.211.566-1.211 1.265c0 .7.542 1.266 1.211 1.266M20.682 24H11.8C5.549 23.887.515 18.556.515 12c0-6.627 5.143-12 11.487-12 6.241 0 11.32 5.2 11.483 11.678l-.02 9.743C23.3 22.876 22.12 24 20.683 24";
+
+    public const string Blazor = "M23.8337 8.1013a13.9123 13.9123 0 0 1-13.6424 11.72 10.1053 10.1053 0 0 1-1.994-.121 6.111 6.111 0 0 1-5.0824-5.7607 5.9344 5.9344 0 0 1 11.867-.0838c.025.9835-.4011 1.8464-1.277 1.8713-.9356 0-1.3742-.6677-1.3742-1.5674v-2.5001a1.5313 1.5313 0 0 0-1.5196-1.5328H8.7152a3.6481 3.6481 0 1 0 2.6948 6.0794l.0733-.1093.0734.1213a2.5807 2.5807 0 0 0 2.2007 1.0479 2.9088 2.9088 0 0 0 2.6947-3.0406 7.912 7.912 0 0 0-.217-1.9324 7.4043 7.4043 0 0 0-14.6395 1.6033 7.4971 7.4971 0 0 0 7.307 7.4043s.549.05 1.1677.0357a15.8029 15.8029 0 0 0 8.4747-2.5283c.036-.025.0719.025.048.0614a12.4392 12.4392 0 0 1-9.6901 3.9625A8.7442 8.7442 0 0 1 .003 13.8603a9.049 9.049 0 0 1 3.6349-7.2471 8.8634 8.8634 0 0 1 5.229-1.7262h2.813a7.9145 7.9145 0 0 0 5.8386-2.5777.1093.1093 0 0 1 .0594-.034.1115.1115 0 0 1 .1195.0522.113.113 0 0 1 .0155.0672 7.9345 7.9345 0 0 1-1.2274 3.5493.1075.1075 0 0 0-.0132.0609.1098.1098 0 0 0 .0724.0945.109.109 0 0 0 .0619.0033 8.5054 8.5054 0 0 0 5.9134-4.876.1554.1554 0 0 1 .0546-.0527.1497.1497 0 0 1 .147 0 .1535.1535 0 0 1 .0546.0527 10.779 10.779 0 0 1 1.0575 6.8746zm-14.9383 3.527a2.188 2.188 0 1 0 2.1877 2.1878v-2.0425a.1577.1577 0 0 0-.1497-.1497Z";
+
+    public const string Csharp = "M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z";
+
+    public const string Dotnet = "M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z";
+
+    public const string Github = "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12";
+
+    public const string Githubactions = "M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z";
+
+    public const string Githubsponsors = "M17.625 1.499c-2.32 0-4.354 1.203-5.625 3.03-1.271-1.827-3.305-3.03-5.625-3.03C3.129 1.499 0 4.253 0 8.249c0 4.275 3.068 7.847 5.828 10.227a33.14 33.14 0 0 0 5.616 3.876l.028.017.008.003-.001.003c.163.085.342.126.521.125.179.001.358-.041.521-.125l-.001-.003.008-.003.028-.017a33.14 33.14 0 0 0 5.616-3.876C20.932 16.096 24 12.524 24 8.249c0-3.996-3.129-6.75-6.375-6.75zm-.919 15.275a30.766 30.766 0 0 1-4.703 3.316l-.004-.002-.004.002a30.955 30.955 0 0 1-4.703-3.316c-2.677-2.307-5.047-5.298-5.047-8.523 0-2.754 2.121-4.5 4.125-4.5 2.06 0 3.914 1.479 4.544 3.684.143.495.596.797 1.086.796.49.001.943-.302 1.085-.796.63-2.205 2.484-3.684 4.544-3.684 2.004 0 4.125 1.746 4.125 4.5 0 3.225-2.37 6.216-5.048 8.523z";
+
+    public const string Linkedin = "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z";
+
+    public const string Nuget = "M1.998.342a1.997 1.997 0 1 0 0 3.995 1.997 1.997 0 0 0 0-3.995zm9.18 4.34a6.156 6.156 0 0 0-6.153 6.155v6.667c0 3.4 2.756 6.154 6.154 6.154h6.667c3.4 0 6.154-2.755 6.154-6.154v-6.667a6.154 6.154 0 0 0-6.154-6.155zm-1.477 2.8a2.496 2.496 0 1 1 0 4.993 2.496 2.496 0 0 1 0-4.993zm7.968 6.16a3.996 3.996 0 1 1-.002 7.992 3.996 3.996 0 0 1 .002-7.992z";
+
+    public const string Onnx = "M23.0325 11.2963c-.0503 0-.1006 0-.1508.0126l-4.021-7.4387c.0754-.1383.1131-.289.1131-.4524 0-.5403-.4398-.9675-.9675-.9675-.2765 0-.5278.113-.7037.3015L9.286 1.156C9.2357.6785 8.821.3016 8.3184.3016c-.5277 0-.9675.4398-.9675.9675 0 .1634.0377.3141.113.4524l-6.245 8.9591c-.0753-.0251-.1633-.0377-.2513-.0377-.5403 0-.9675.4398-.9675.9676 0 .5403.4398.9675.9675.9675h.0377l3.3676 8.3309c-.0503.1257-.088.2639-.088.402 0 .5404.4398.9676.9676.9676.2764 0 .5277-.113.7036-.3015l10.1152.9926c.1005.4273.49.7288.9424.7288.5403 0 .9676-.4398.9676-.9675 0-.2388-.088-.465-.2262-.6283l5.1141-8.8712c.0503.0126.1005.0126.1634.0126.5403 0 .9675-.4398.9675-.9676 0-.5403-.4272-.98-.9675-.98zM17.2272 4.021c.1131.1508.2765.264.4524.3267l-1.533 11.5728c-.1005.0252-.1885.0503-.2764.1005L7.4513 8.708c.0251-.0754.0377-.1634.0377-.2514 0-.0628-.0126-.1256-.0126-.1884zm4.8754 8.5068l-5.177 3.556a1.105 1.105 0 0 0-.1256-.0753L18.3455 4.335h.0126l3.9456 7.288c-.1508.1759-.2388.3895-.2388.6408 0 .1005.0126.1885.0377.2638zM6.3832 7.5016c-.4649.0754-.8293.4775-.8293.955v.0628l-3.4555 2.0481 5.378-7.7026zm.3519 1.91c.1256-.0252.2513-.088.3518-.1634l8.356 7.2628c-.0377.113-.0628.2262-.0628.3518v.0503l-9.311 3.845c-.1382-.201-.3518-.3518-.6031-.402zm8.8963 8.1172c.1257.1382.3016.2513.5026.289l.465 4.046c-.201.1006-.3519.264-.4524.4524l-9.8136-.955zm1.1435.2136c.3267-.1633.5403-.49.5403-.867 0-.088-.0126-.1634-.0377-.2513l4.7372-3.2545-4.8 8.331zm.2513-14.3497l-9.889 4.31-.1131-.0755 1.2565-5.3906h.0377c.3393 0 .6409-.1759.8168-.4397l7.891 1.5706zM1.935 11.6105c0-.0629-.0126-.1257-.0126-.1885l3.9079-2.2995c.0754.0754.1633.1508.2638.201L4.8252 20.243l-3.2043-7.9036c.1885-.176.3142-.4398.3142-.7288Z";
+
+    public const string Reactivex = "M7.402 2.343c-2.224.984-3.615 2.583-4.4 3.747-.852 1.268-1.184 2.319-1.184 2.328-.002.036.005-.017 0 .019-.246.7-.473 1.798-.473 1.807-.265 1.344-.142 2.593-.142 2.612l.029.246a9.58 9.58 0 01.132-1.012c.019-.133.37-2.016 1.694-3.511.142-.218 1.675-2.233 4.495-2.233.606 0 1.24.094 1.874.283h.019c.038.01.87.313 1.173.464.284.142.786.36.795.36h.02c2.715 1.325 5.062 1.75 5.081 1.76.672.114 1.278.17 1.817.17 1.079 0 1.855-.236 2.262-.69.237-.26.307-.559.293-.814.019-.985-.785-2.044-1.467-2.754a10.868 10.868 0 00-1.542-1.344c-2.044-1.514-4.23-2.28-6.52-2.28-2.347.009-3.937.832-3.956.842zm7.419 2.659c.284 0 .511.227.511.51a.509.509 0 01-.511.512.509.509 0 01-.511-.511c0-.284.227-.511.511-.511zm-6.605-1.94c.075 0 .123.019.142.019l3.227 1.003-.123.255-1.543-.482c-.548-.17-1.12-.351-1.656-.52-.01 0-.028-.01-.047-.01-.02 0-.048 0-.067.01-.293.075-1.097.359-1.334.785a.481.481 0 00-.038.378c0 .01.17.54.596 1.088l2.14-.104 1.428-.066-.142.293-3.549.17c-.53-.643-.738-1.286-.738-1.286C6.181 3.554 8.083 3.07 8.083 3.07c.045-.001.09-.006.133-.01zm11.223 15.747c2.177-.946 3.104-2.584 3.104-2.584 2.035-2.772 1.344-5.697 1.344-5.697-1.296 2.82-2.48 3.596-2.48 3.596 3.19-4.854.02-7.788.02-7.788C22.723 9.1 21 12.468 21 12.468c-1.448 3.048-3.502 4.136-3.502 4.136 2.29.426 3.975-1.117 3.975-1.117-3.284 3.549-6.842 3.379-6.842 3.379 1.495 1.675 3.738 1.533 3.738 1.533-2.934.69-5.688-.284-7.95-2.167-.425-.35-.832-.73-1.21-1.136-.144-.15-.28-.31-.417-.464-.047 1.751 1.779 3.379 1.779 3.379-2.29-.947-3.34-3-3.34-3s-1.543-2.631-.426-5.631c1.107-2.962 4.419-3.626 4.504-3.645-.251-.117-.644-.292-.814-.367-.293-.142-1.145-.455-1.145-.455a6.397 6.397 0 00-1.798-.274c-2.792 0-4.277 2.11-4.277 2.11-1.316 1.477-1.628 3.388-1.628 3.388-.37 1.827.028 3.748.028 3.748s.038.151.048.217c.303.72.69 1.43 1.145 2.101 2.46 3.672 6.454 4.94 6.454 4.94 5.914 2.006 9.955-.946 9.955-.946 3.72-2.555 4.467-5.508 4.467-5.508-3.01 2.338-4.306 2.12-4.306 2.12zM1.307 14.948a12.545 12.545 0 01-.36-1.78c-.01-.098-.025-.207-.037-.302 0 0-.133-1.287.151-2.697 0 0 .01-.038.02-.095.036-.203.093-.407.132-.577.085-.37.208-.814.33-1.174 0 0 1.307-4.287 5.726-6.245 0 0 1.524-.805 3.823-.862-.162-.16-.349-.329-.51-.435-1.08-.72-2.688-.956-3.663.057-.293.303-.54.634-.814.937-.312.34-.69.624-1.126.785-.378.142-.757.114-1.145.18-.397.066-.804.208-1.126.464-.35.284-.492.662-.53 1.097-.038.341-.028.691-.047 1.032-.048 1.003-.37 1.287-1.089 1.845-.303.227-.558.53-.747.852-.568 1.003.34 2.044.388 3.057.01.208-.01.416-.085.615-.076.217-.228.36-.35.54-.171.236-.285.52-.237.813.047.293.199.568.34.823.275.455.616.862.975 1.25.012.016.038.04.054.052l-.073-.232z";
+
+    public const string Rss = "M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z";
+
+    public const string Windows = "M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623";
 }
