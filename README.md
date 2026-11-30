@@ -5,20 +5,14 @@
 ### ⚡ .NET libraries &nbsp;·&nbsp; ⚙️ Source generators &nbsp;·&nbsp; 🔍 Roslyn analyzers
 
 <p>
-<a href="https://mvp.microsoft.com/en-US/PublicProfile/5001321"><img alt="Microsoft MVP since 2019" src="https://img.shields.io/badge/Microsoft_MVP-since_2019-0078D4?style=for-the-badge&logo=microsoft&logoColor=white"></a>&nbsp;<a href="https://github.com/reactiveui"><img alt="ReactiveUI lead maintainer" src="https://img.shields.io/badge/ReactiveUI-lead_maintainer-EA4AAA?style=for-the-badge&logo=github&logoColor=white"></a>&nbsp;<a href="https://www.nuget.org/profiles/glennawatson"><img alt="550M+ NuGet downloads" src="https://img.shields.io/badge/NuGet-550M%2B_downloads-004880?style=for-the-badge&logo=nuget&logoColor=white"></a>&nbsp;<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><img alt="24k+ GitHub stars" src="https://img.shields.io/badge/GitHub-24k%2B_stars-181717?style=for-the-badge&logo=github&logoColor=white"></a>
-</p>
-
-<p>
-<img alt="Melbourne, Australia" src="./assets/badges/location.svg">&nbsp;<img alt="Pride" src="./assets/badges/pride.svg">&nbsp;<img alt="Neurodiversity" src="./assets/badges/neurodiversity.svg">
-</p>
-
-<p>
+<a href="https://mvp.microsoft.com/en-US/PublicProfile/5001321"><img alt="Microsoft MVP since 2019" src="https://img.shields.io/badge/Microsoft_MVP-since_2019-0078D4?style=for-the-badge&logo=microsoft&logoColor=white"></a>&nbsp;<a href="https://github.com/reactiveui"><img alt="ReactiveUI lead maintainer" src="https://img.shields.io/badge/ReactiveUI-lead_maintainer-EA4AAA?style=for-the-badge&logo=github&logoColor=white"></a>&nbsp;<a href="https://www.nuget.org/profiles/glennawatson"><img alt="550M+ NuGet downloads" src="https://img.shields.io/badge/NuGet-550M%2B_downloads-004880?style=for-the-badge&logo=nuget&logoColor=white"></a>
+<br>
+<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><img alt="24k+ GitHub stars" src="https://img.shields.io/badge/GitHub-24k%2B_stars-181717?style=for-the-badge&logo=github&logoColor=white"></a>&nbsp;<img alt="Melbourne, Australia" src="./assets/badges/location.svg">&nbsp;<img alt="Pride" src="./assets/badges/pride.svg">&nbsp;<img alt="Neurodiversity" src="./assets/badges/neurodiversity.svg">
+<br>
 <a href="https://glennwatson.net"><img alt="Blog" src="https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat-square&logo=rss&logoColor=white"></a>&nbsp;<a href="https://linkedin.com/in/glennawatson"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-glennawatson-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>&nbsp;<a href="https://github.com/glennawatson"><img alt="GitHub followers" src="https://img.shields.io/github/followers/glennawatson?style=flat-square&logo=github&label=Followers&color=181717"></a>&nbsp;<a href="https://github.com/sponsors/glennawatson"><img alt="Sponsor" src="https://img.shields.io/badge/Sponsor-❤-EA4AAA?style=flat-square&logo=github-sponsors&logoColor=white"></a>
 </p>
 
 </div>
-
----
 
 ## 🏆 About Me
 
@@ -33,8 +27,6 @@
 
 I build .NET libraries and the tooling around them. Most of my time goes into the ReactiveUI family: moving it to .NET 10 and .NET 11, making it trimming and Native AOT friendly, and replacing runtime reflection with source generators such as ReactiveUI.SourceGenerators, ReactiveUI.Binding and Splat.DI.SourceGenerator. Alongside that I write the StyleSharp, PerformanceSharp and SecuritySharp analyzers, HyperCodecs (managed C# audio and video decoders), HyperPDF (a PDF viewer designed for neurodivergent readers), SafeSign (cross-platform code signing), the NuStreamDocs documentation site generator, and agent skills for C# work.
 
----
-
 ## 🛠️ Tech I Work With
 
 <p>
@@ -48,8 +40,6 @@ I build .NET libraries and the tooling around them. Most of my time goes into th
   <img src="https://img.shields.io/badge/MAUI-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET MAUI"/>
   <img src="https://img.shields.io/badge/WPF-0C54C2?style=for-the-badge&logo=windows&logoColor=white" alt="WPF"/>
 </p>
-
----
 
 ## 📦 Featured Projects
 
@@ -115,8 +105,6 @@ Refit also generates its HttpClient implementations at compile time.
 | [**dotnet-mtp-coverage-mcp**](https://github.com/glennawatson/dotnet-mtp-coverage-mcp) | MCP server that lets agents analyse code coverage from Microsoft.Testing.Platform test projects | ![](https://img.shields.io/github/stars/glennawatson/dotnet-mtp-coverage-mcp?style=flat-square&label=) | – |
 | [**ClaudeConverter**](https://github.com/glennawatson/ClaudeConverter) | Native AOT compatibility layer that runs coding agents on other model providers | ![](https://img.shields.io/github/stars/glennawatson/ClaudeConverter?style=flat-square&label=) | – |
 
----
-
 ## 📊 GitHub Stats
 
 <div align="center">
@@ -137,8 +125,6 @@ Refit also generates its HttpClient implementations at compile time.
 **More stats:** [GitHub profile](https://github.com/glennawatson) · [NuGet packages](https://www.nuget.org/profiles/glennawatson) · [ReactiveUI packages](https://www.nuget.org/profiles/reactiveui) · [ReactiveUI on GitHub](https://github.com/reactiveui) · [Sponsors](https://github.com/sponsors/glennawatson)
 
 </div>
-
----
 
 ## 💖 Sponsor
 
