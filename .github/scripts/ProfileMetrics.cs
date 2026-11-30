@@ -771,22 +771,28 @@ internal static class Badges
 
         foreach (var (key, numbers) in projects)
         {
-            list.Add(($"{key}-stars", t => Pill(t, Octicon(Icons.Star, "#bf8700", "#e3b341"), null, Cards.Number(numbers.Stars), small: true)));
-            list.Add(($"{key}-version", t => Pill(t, Octicon(Icons.Tag, null, null), null, numbers.Version is null ? "–" : $"v{numbers.Version}", small: true)));
-            list.Add(($"{key}-downloads", t => Pill(t, Octicon(Icons.Download, null, null), null, numbers.Downloads is null ? "–" : Cards.Number(numbers.Downloads.Value), small: true)));
+            list.Add(($"{key}-stars", t => Pill(t, Octicon(Icons.Star, "#bf8700", "#e3b341"), null, Cards.Number(numbers.Stars), small: true, minWidth: 72)));
+            list.Add(($"{key}-version", t => Pill(t, Octicon(Icons.Tag, null, null), null, numbers.Version is null ? "–" : $"v{numbers.Version}", small: true, minWidth: 96)));
+            list.Add(($"{key}-downloads", t => Pill(t, Octicon(Icons.Download, null, null), null, numbers.Downloads is null ? "–" : Cards.Number(numbers.Downloads.Value), small: true, minWidth: 84)));
         }
 
         return list;
     }
 
     /// <summary>Draws a rounded badge: an optional icon, an optional label, and an optional value in the accent colour.</summary>
-    public static string Pill(Theme theme, BadgeIcon? icon, string? label, string? value, bool small = false)
+    public static string Pill(Theme theme, BadgeIcon? icon, string? label, string? value, bool small = false, double minWidth = 0)
     {
         var height = small ? 22 : 28;
         var fontSize = small ? 11 : 12;
         var iconHeight = small ? 14.0 : 16.0;
         var padding = small ? 8.0 : 10.0;
-        var x = padding;
+
+        // A badge narrower than minWidth is widened and its content centred, so a column of them lines up.
+        var natural = (padding * 2)
+            + (icon is null ? 0 : (iconHeight * icon.AspectRatio) + (label is not null || value is not null ? 6 : 0))
+            + (label is null ? 0 : TextWidth(label, fontSize) + (value is not null ? 14 : 0))
+            + (value is null ? 0 : TextWidth(value, fontSize));
+        var x = padding + Math.Max(0, (minWidth - natural) / 2);
         var body = new StringBuilder();
 
         if (icon is not null)
@@ -820,7 +826,7 @@ internal static class Badges
             x += width;
         }
 
-        var total = Math.Ceiling(x + padding);
+        var total = Math.Ceiling(Math.Max(natural, minWidth));
         var title = string.Join(" ", new[] { label, value }.Where(static s => s is not null));
         return new StringBuilder()
             .Append(CultureInfo.InvariantCulture, $"""<svg xmlns="http://www.w3.org/2000/svg" width="{total}" height="{height}" viewBox="0 0 {total} {height}" role="img" aria-label="{Cards.Escape(title)}">""")
