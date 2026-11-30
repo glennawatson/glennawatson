@@ -4,8 +4,10 @@
 
 [![Microsoft MVP](https://img.shields.io/badge/Microsoft%20MVP-Developer%20Technologies-blue?style=for-the-badge&logo=microsoft&logoColor=white)](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
 [![Sponsor](https://img.shields.io/badge/-Sponsor-EA4AAA?style=for-the-badge&logo=github-sponsors&logoColor=white)](https://github.com/sponsors/glennawatson)
+<img alt="Neurodivergent" src="https://img.shields.io/badge/Neurodivergent-5B2C83?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmM2IzMCIvPjxzdG9wIG9mZnNldD0iLjIiIHN0b3AtY29sb3I9IiNmZjk1MDAiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZmZjYzAwIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzM0Yzc1OSIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiMwMDdhZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhZjUyZGUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNNi4yIDhDMy45IDggMiA5LjggMiAxMnMxLjkgNCA0LjIgNGMzLjMgMCA0LjYtMi42IDUuOC00IDEuMi0xLjQgMi41LTQgNS44LTQgMi4zIDAgNC4yIDEuOCA0LjIgNHMtMS45IDQtNC4yIDRjLTMuMyAwLTQuNi0yLjYtNS44LTRDMTAuOCAxMC42IDkuNSA4IDYuMiA4eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+"/>
+<img alt="LGBTQIA+" src="https://img.shields.io/badge/LGBTQIA%2B-2D2D2D?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAxNiI+PHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjIuNjciIGZpbGw9IiNlNDAzMDMiLz48cmVjdCB5PSIyLjY3IiB3aWR0aD0iMjQiIGhlaWdodD0iMi42NyIgZmlsbD0iI2ZmOGMwMCIvPjxyZWN0IHk9IjUuMzMiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyLjY3IiBmaWxsPSIjZmZlZDAwIi8+PHJlY3QgeT0iOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIuNjciIGZpbGw9IiMwMDgwMjYiLz48cmVjdCB5PSIxMC42NyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIuNjciIGZpbGw9IiMyNDQwOGUiLz48cmVjdCB5PSIxMy4zMyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIuNjciIGZpbGw9IiM3MzI5ODIiLz48cGF0aCBkPSJNMCAwaDZsOCA4LTggOEgweiIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0wIDBoNC41bDggOC04IDhIMHoiIGZpbGw9IiM2MTM5MTUiLz48cGF0aCBkPSJNMCAwaDNsOCA4LTggOEgweiIgZmlsbD0iIzViY2VmYSIvPjxwYXRoIGQ9Ik0wIDBoMS41bDggOC04IDhIMHoiIGZpbGw9IiNmNWE5YjgiLz48cGF0aCBkPSJNMCAwbDggOC04IDh6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTAgMS41bDYuNSA2LjVMMCAxNC41eiIgZmlsbD0iI2ZmZDgwMCIvPjxjaXJjbGUgY3g9IjIuNiIgY3k9IjgiIHI9IjEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzkwMmFhIiBzdHJva2Utd2lkdGg9Ii43Ii8+PC9zdmc+"/>
 
-**Lead maintainer of [ReactiveUI](https://github.com/reactiveui)** · .NET libraries, Roslyn analyzers and developer tooling · Melbourne, Australia 🇦🇺
+**Lead maintainer of [ReactiveUI](https://github.com/reactiveui)** · 550M+ NuGet downloads · 24k+ GitHub stars · .NET libraries, source generators and Roslyn analyzers · Melbourne, Australia 🇦🇺
 
 [![Blog](https://img.shields.io/badge/Blog-glennwatson.net-1F6FEB?style=flat&logo=rss&logoColor=white)](https://glennwatson.net)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/glennawatson)
@@ -116,20 +118,22 @@ Refit also generates its HttpClient implementations at compile time.
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/overview-dark.svg"><img alt="GitHub activity overview" src="./assets/metrics/overview-light.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/nuget-dark.svg"><img alt="NuGet downloads by package" src="./assets/metrics/nuget-light.svg" width="49%"></picture>
+<a href="https://github.com/glennawatson"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/overview-dark.svg"><img alt="GitHub activity overview" src="./assets/metrics/overview-light.svg" width="49%"></picture></a>
+<a href="https://www.nuget.org/profiles/glennawatson"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/nuget-dark.svg"><img alt="NuGet downloads by package" src="./assets/metrics/nuget-light.svg" width="49%"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/calendar-dark.svg"><img alt="Contribution calendar for the last year" src="./assets/metrics/calendar-light.svg" width="99%"></picture>
+<a href="https://github.com/glennawatson?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/calendar-dark.svg"><img alt="Contribution calendar for the last year" src="./assets/metrics/calendar-light.svg" width="99%"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/activity-dark.svg"><img alt="Contributions in the last 31 days" src="./assets/metrics/activity-light.svg" width="99%"></picture>
+<a href="https://github.com/glennawatson?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/activity-dark.svg"><img alt="Contributions in the last 31 days" src="./assets/metrics/activity-light.svg" width="99%"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/stars-dark.svg"><img alt="Most starred repositories" src="./assets/metrics/stars-light.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/repositories-dark.svg"><img alt="Repositories with the most commits this year" src="./assets/metrics/repositories-light.svg" width="49%"></picture>
+<a href="https://github.com/orgs/reactiveui/repositories?sort=stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/stars-dark.svg"><img alt="Most starred repositories" src="./assets/metrics/stars-light.svg" width="49%"></picture></a>
+<a href="https://github.com/glennawatson?tab=repositories&sort=updated"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/repositories-dark.svg"><img alt="Repositories with the most commits this year" src="./assets/metrics/repositories-light.svg" width="49%"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/languages-dark.svg"><img alt="Most used languages" src="./assets/metrics/languages-light.svg" width="49%"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/weekdays-dark.svg"><img alt="Contributions by day of the week" src="./assets/metrics/weekdays-light.svg" width="49%"></picture>
+<a href="https://github.com/glennawatson?tab=repositories&language=c%23"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/languages-dark.svg"><img alt="Most used languages" src="./assets/metrics/languages-light.svg" width="49%"></picture></a>
+<a href="https://github.com/glennawatson?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/weekdays-dark.svg"><img alt="Contributions by day of the week" src="./assets/metrics/weekdays-light.svg" width="49%"></picture></a>
 
-<sub>Generated daily by <a href="./.github/scripts/ProfileMetrics.cs">a C# script</a> from the GitHub and NuGet APIs. The cards follow your light or dark theme.</sub>
+**More stats:** [GitHub profile](https://github.com/glennawatson) · [NuGet packages](https://www.nuget.org/profiles/glennawatson) · [ReactiveUI packages](https://www.nuget.org/profiles/reactiveui) · [ReactiveUI on GitHub](https://github.com/reactiveui) · [Sponsors](https://github.com/sponsors/glennawatson)
+
+<sub>Generated daily by <a href="./.github/scripts/ProfileMetrics.cs">a C# script</a> from the GitHub and NuGet APIs. The cards follow your light or dark theme, and each one links to its source.</sub>
 
 </div>
 
