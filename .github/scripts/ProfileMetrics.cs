@@ -2,9 +2,11 @@
 #:property Nullable=enable
 #:property ImplicitUsings=enable
 
-// Generates the profile metric cards as static SVGs under assets/metrics, one light and one dark file per card.
+// Generates the profile metric cards as static SVGs, one light and one dark file per card.
 // The data comes from the GitHub GraphQL API (GITHUB_TOKEN) and the NuGet search API.
-// Pass --commit to commit and push the cards when they changed (the daily workflow does this).
+// Without arguments the cards are written to assets/metrics for a local preview. Pass --publish to commit them to
+// assets/metrics on the metrics branch instead (the daily workflow does this). The main branch ruleset requires pull
+// requests and cannot name GitHub Actions as a bypass actor, so the cards live on a branch it does not cover.
 using System.Diagnostics;
 using System.Globalization;
 using System.Net.Http.Headers;
@@ -16,7 +18,7 @@ const string Login = "glennawatson";
 const string Organization = "reactiveui";
 string[] nugetOwners = ["glennawatson", "reactiveui"];
 
-var commit = args.Contains("--commit", StringComparer.Ordinal);
+var publish = args.Contains("--publish", StringComparer.Ordinal);
 var token = Environment.GetEnvironmentVariable("GITHUB_TOKEN");
 if (string.IsNullOrWhiteSpace(token))
 {
@@ -32,7 +34,9 @@ http.DefaultRequestHeaders.UserAgent.ParseAdd("profile-metrics/1.0");
 var data = await MetricsData.LoadAsync(http, token, Login, Organization, nugetOwners, cancellationToken).ConfigureAwait(false);
 
 var root = FindRepositoryRoot(Environment.CurrentDirectory);
-var output = Path.Combine(root, "assets", "metrics");
+var output = publish
+    ? Path.Combine(Path.GetTempPath(), $"profile-metrics-{Guid.NewGuid():N}")
+    : Path.Combine(root, "assets", "metrics");
 Directory.CreateDirectory(output);
 
 (string Name, Func<Theme, MetricsData, string> Render)[] cards =
@@ -60,9 +64,10 @@ foreach (var (name, render) in cards)
 }
 
 Console.WriteLine($"Wrote {cards.Length * 2} cards to {output}");
-if (commit)
+if (publish)
 {
-    await Git.CommitAndPushAsync(root, "assets/metrics", "chore: refresh profile metrics", cancellationToken).ConfigureAwait(false);
+    await Git.PublishAsync(root, output, "metrics", "assets/metrics", "chore: refresh profile metrics", cancellationToken).ConfigureAwait(false);
+    Directory.Delete(output, recursive: true);
 }
 
 return 0;
@@ -615,26 +620,52 @@ internal static class Icons
     public const string Trophy = "M3.217 6.962A3.75 3.75 0 0 1 0 3.25v-.5C0 1.784.784 1 1.75 1h1.356c.228-.585.796-1 1.462-1h6.864c.647 0 1.227.397 1.462 1h1.356c.966 0 1.75.784 1.75 1.75v.5a3.75 3.75 0 0 1-3.217 3.712 5.014 5.014 0 0 1-2.771 3.117l.144 1.446c.005.05.03.12.114.204.086.087.217.17.373.227.283.1.573.209.828.353l.024.014c.276.158.592.384.808.75H13.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5h1.272c.216-.366.532-.592.808-.75l.024-.014c.255-.144.545-.253.828-.353.156-.057.287-.14.373-.227.084-.084.109-.154.114-.204l.144-1.446a5.015 5.015 0 0 1-2.772-3.117Z";
 }
 
-/// <summary>Commits and pushes generated files from the workflow.</summary>
+/// <summary>Publishes generated files to a branch from the workflow.</summary>
 internal static class Git
 {
-    public static async Task CommitAndPushAsync(string root, string path, string message, CancellationToken cancellationToken)
+    public static async Task PublishAsync(string root, string source, string branch, string path, string message, CancellationToken cancellationToken)
     {
-        _ = await RunAsync(root, ["add", path], cancellationToken).ConfigureAwait(false);
+        var worktree = Path.Combine(Path.GetTempPath(), $"{branch}-branch-{Guid.NewGuid():N}");
 
-        // git diff --cached --quiet exits 1 when something is staged.
-        if (await RunAsync(root, ["diff", "--cached", "--quiet"], cancellationToken, allowFailure: true).ConfigureAwait(false) == 0)
+        // The first run has no branch to fetch, so it starts an orphan branch that holds only the cards.
+        var exists = await RunAsync(root, ["fetch", "--depth", "1", "origin", branch], cancellationToken, allowFailure: true).ConfigureAwait(false) == 0;
+        _ = exists
+            ? await RunAsync(root, ["worktree", "add", "-B", branch, worktree, "FETCH_HEAD"], cancellationToken).ConfigureAwait(false)
+            : await RunAsync(root, ["worktree", "add", "--orphan", "-b", branch, worktree], cancellationToken).ConfigureAwait(false);
+        try
         {
-            Console.WriteLine("Metrics unchanged; nothing to commit.");
-            return;
-        }
+            var target = Path.Combine(worktree, path);
+            if (Directory.Exists(target))
+            {
+                Directory.Delete(target, recursive: true);
+            }
 
-        _ = await RunAsync(
-            root,
-            ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", message],
-            cancellationToken).ConfigureAwait(false);
-        _ = await RunAsync(root, ["push"], cancellationToken).ConfigureAwait(false);
-        Console.WriteLine("Committed and pushed the refreshed metrics.");
+            Directory.CreateDirectory(target);
+            foreach (var file in Directory.EnumerateFiles(source))
+            {
+                File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+            }
+
+            _ = await RunAsync(worktree, ["add", "-A", path], cancellationToken).ConfigureAwait(false);
+
+            // git diff --cached --quiet exits 1 when something is staged.
+            if (await RunAsync(worktree, ["diff", "--cached", "--quiet"], cancellationToken, allowFailure: true).ConfigureAwait(false) == 0)
+            {
+                Console.WriteLine("Metrics unchanged; nothing to publish.");
+                return;
+            }
+
+            _ = await RunAsync(
+                worktree,
+                ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", message],
+                cancellationToken).ConfigureAwait(false);
+            _ = await RunAsync(worktree, ["push", "origin", $"HEAD:refs/heads/{branch}"], cancellationToken).ConfigureAwait(false);
+            Console.WriteLine($"Published the refreshed metrics to {branch}.");
+        }
+        finally
+        {
+            _ = await RunAsync(root, ["worktree", "remove", "--force", worktree], cancellationToken, allowFailure: true).ConfigureAwait(false);
+        }
     }
 
     private static async Task<int> RunAsync(string root, string[] arguments, CancellationToken cancellationToken, bool allowFailure = false)

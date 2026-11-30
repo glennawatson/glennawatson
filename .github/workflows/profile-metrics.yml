@@ -23,7 +23,7 @@ jobs:
           dotnet-version: 11.0.x
           dotnet-quality: preview
 
-      - name: Generate and commit the metric cards
-        run: dotnet run --file .github/scripts/ProfileMetrics.cs -- --commit
+      - name: Generate the metric cards and publish them to the metrics branch
+        run: dotnet run --file .github/scripts/ProfileMetrics.cs -- --publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
