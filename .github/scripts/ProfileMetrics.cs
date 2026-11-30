@@ -666,6 +666,7 @@ internal static class Projects
         new("gitreleasenotes", "glennawatson/GitReleaseNoteGenerator", "GitReleaseNoteGenerator"),
         new("safesign", "glennawatson/SafeSign", "SafeSign"),
         new("hyperpdf", "glennawatson/HyperPDF", null),
+        new("hyperpdflibrary", "glennawatson/HyperPDF", "HyperPdfLibrary"),
         new("hypercodecs", "glennawatson/HyperCodecs", "HyperCodecs"),
         new("agentskills", "glennawatson/CSharpAgentSkills", null),
         new("mtpcoverage", "glennawatson/dotnet-mtp-coverage-mcp", null),
